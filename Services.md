@@ -286,6 +286,7 @@ server {
 	{{ else if (exists "/etc/nginx/vhost.d/default") }}
 	include /etc/nginx/vhost.d/default;
 	{{ end }}
+
 	client_max_body_size 2000m;
 
 	location / {
@@ -309,6 +310,12 @@ server {
 		{{ else if (exists "/etc/nginx/vhost.d/default_location") }}
 		include /etc/nginx/vhost.d/default_location;
 		{{ end }}
+
+                {{ if (exists (printf "/etc/nginx/acl/%s" $host)) }}
+                # IP based Access Control -> checkout https://github.com/felbinger/acl
+                include {{ printf "/etc/nginx/acl/%s" $host}};
+                {{ end }}
+
 		client_max_body_size 2000m;
 	}
 }
@@ -356,6 +363,11 @@ server {
 		{{ else if (exists "/etc/nginx/vhost.d/default_location") }}
 		include /etc/nginx/vhost.d/default_location;
 		{{ end }}
+
+                {{ if (exists (printf "/etc/nginx/acl/%s" $host)) }}
+                # IP based Access Control -> checkout https://github.com/felbinger/acl
+                include {{ printf "/etc/nginx/acl/%s" $host}};
+                {{ end }}
 	}
 }
 
@@ -389,9 +401,11 @@ server {
     volumes:
       - 'nginx-certs:/etc/nginx/certs'
       - 'nginx-vhosts:/etc/nginx/vhost.d'
-      - 'nginx-webroot:/usr/share/nginx/html'
-      - '/var/run/docker.sock:/tmp/docker.sock:ro'
+      - '/srv/main/nginx/conf.d:/etc/nginx/conf.d'
+      - '/srv/main/nginx/acl:/etc/nginx/acl'
+      - '/srv/main/nginx/webroot:/usr/share/nginx/html'
       - '/srv/main/nginx/nginx.tmpl:/app/nginx.tmpl'
+      - '/var/run/docker.sock:/tmp/docker.sock:ro'
     labels:
       - com.github.jrcs.letsencrypt_nginx_proxy_companion.nginx_proxy
     environment:
@@ -408,7 +422,8 @@ server {
     volumes:
       - 'nginx-certs:/etc/nginx/certs'
       - 'nginx-vhosts:/etc/nginx/vhost.d'
-      - 'nginx-webroot:/usr/share/nginx/html'
+      - '/srv/main/nginx/conf.d:/etc/nginx/conf.d'
+      - '/srv/main/nginx/webroot:/usr/share/nginx/html'
       - '/var/run/docker.sock:/var/run/docker.sock:ro'
     networks:
       - proxy
@@ -420,7 +435,6 @@ We also need to specify the three used volumes at the end of the `docker-compose
 volumes:
   nginx-certs:
   nginx-vhosts:
-  nginx-webroot:
 ```
 
 ## Databases
