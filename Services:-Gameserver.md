@@ -85,7 +85,7 @@
   ./arma3server install
   ```
 
-![Picture of the installation process](./../blob/master/img/arma3_install_1.png?raw=true)
+  ![Picture of the installation process](./../blob/master/img/arma3_install_1.png?raw=true)
 
 ## configurations
 ```bash
