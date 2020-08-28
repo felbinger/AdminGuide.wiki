@@ -184,8 +184,14 @@ I wrote [my own backup script in python](https://github.com/felbinger/pybackup).
 **Security Reminder**: Due to the fact that the backup.py will be executed by root cronjob, the file should be only editable by root. Otherwise a lower privileged user, might add `/etc/shadow` or something else to gain higher privileges ([Privilege Escalation](https://en.wikipedia.org/wiki/Privilege_escalation)).
 
 ```bash
-# install requirements and clone repository
-$ sudo apt -y install python3 python3-pip git
+# install python3.8 from debian/testing
+$ echo -e '\n# python3.8\ndeb [arch=amd64] http://deb.debian.org/debian/ testing main' | sudo tee -a /etc/apt/sources.list
+$ echo 'APT::Default-Release "stable";' | sudo tee /etc/apt/apt.conf.d/99defaultrelease
+$ sudo apt update
+$ sudo apt install -y -t testing python3.8 python3-pip
+
+# install git and clone repository
+$ sudo apt install -y git
 $ sudo git clone https://github.com/felbinger/pybackup /root/pybackup/
 $ sudo pip3 install -r /root/pybackup/requirements.txt
 
