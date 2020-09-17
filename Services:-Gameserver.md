@@ -6,7 +6,7 @@
   #!/bin/bash
 
   # start arma 3 server if already installed
-  if [ -e /home/linuxgsm/arma3server && -e /home/linuxgsm/serverfiles ]; then
+  if [[ -e /home/linuxgsm/arma3server && -e /home/linuxgsm/serverfiles ]]; then
       ~/arma3server start
   else
       # start the installation process
