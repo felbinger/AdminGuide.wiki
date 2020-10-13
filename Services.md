@@ -486,6 +486,8 @@ Next, let's set up some database management systems and administrative web porta
       PMA_ABSOLUTE_URI: https://phpmyadmin.domain.tld/
       VIRTUAL_HOST: phpmyadmin.domain.tld:80
       LETSENCRYPT_HOST: phpmyadmin.domain.tld
+    volumes:
+      - '/srv/main/phpmyadmin/php.ini:/usr/local/etc/php/php.ini'
     networks:
       - proxy
       - database
@@ -502,6 +504,15 @@ Next, let's set up some database management systems and administrative web porta
       - database
       - proxy
 ```
+
+Don't forget to create your custom `/srv/main/phpmyadmin/php.ini` for phpmyadmin to increase the upload size of database imports. 
+```
+upload_max_filesize = 512M
+post_max_size = 512M
+memory_limit = 512M
+max_execution_time = 300
+```
+
 
 Actually, let's add `redis` as key value store and `elasticsearch` too:
 ```yml
