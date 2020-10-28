@@ -1,6 +1,6 @@
 ## Reverse Proxy
 * [jwilder/nginx-proxy](https://github.com/felbinger/AdminGuide/wiki/Services:-nginx-proxy)
-* [[services-traefik|Traefik]]
+* [Traefik](https://github.com/felbinger/AdminGuide/wiki/Services:-traefik)
 
 ## Databases
 Next, let's set up some database management systems and administrative web portals for them:
