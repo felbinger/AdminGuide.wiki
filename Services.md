@@ -1,5 +1,5 @@
 ## Reverse Proxy
-* [[services-nginx-proxy|jwilder/nginx-proxy]]
+* [jwilder/nginx-proxy](https://github.com/felbinger/AdminGuide/wiki/Services:-nginx-proxy)
 * [[services-traefik|Traefik]]
 
 ## Databases
