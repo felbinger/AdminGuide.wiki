@@ -69,7 +69,7 @@ You also need a webserver for static content e.g. your error pages:
       - proxy
 ```
 
-If you want to use a Wildcard certificate, you need to do the following things:
+### Wildcard Certificates
 1. Modify the command and environment section of your traefik, to setup dnschallenge:
    ```yml
          # e.g. for cloudflare
@@ -83,3 +83,6 @@ If you want to use a Wildcard certificate, you need to do the following things:
          - "traefik.http.routers.r_traefik.tls.domains[0].main=domain.de"
          - "traefik.http.routers.r_traefik.tls.domains[0].sans=*.domain.de"
    ```
+
+### Authentication Middlewares
+Traefik offers a lot of authentication middlewares (e.g. [BasicAuth](https://doc.traefik.io/traefik/middlewares/basicauth/), [ForwardAuth](https://doc.traefik.io/traefik/middlewares/forwardauth/) (if you can provide a authentication service))
