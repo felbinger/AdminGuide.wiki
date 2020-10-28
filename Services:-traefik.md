@@ -1,0 +1,79 @@
+# Traefik
+Add the following configuration to your `docker-compose.yml` in the main stack:
+```yml
+  traefik:
+    image: "traefik:v2.3"
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=proxy"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.myresolver.acme.tlschallenge=true"
+      - "--certificatesresolvers.myresolver.acme.email=admin@domain.de"
+      - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
+      - "--log.format=json"
+      - "--log.level=DEBUG"
+      - "--log.filePath=/logs/traefik.log"
+      - "--accesslog=true"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.srv_traefik.loadbalancer.server.port=8080"
+      - "traefik.http.routers.r_traefik.rule=Host(`traefik.domain.de`)"
+      - "traefik.http.routers.r_traefik.entrypoints=websecure"
+      - "traefik.http.routers.r_traefik.tls=true"
+      - "traefik.http.routers.r_traefik.tls.certresolver=myresolver"
+    ports:
+      - "80:80"
+      - "443:443"
+    env_file: traefik.env    # TODO replace with docker secrets
+    volumes:
+      - "/srv/main/traefik/logs:/logs"
+      - "/srv/main/traefik/letsencrypt:/letsencrypt"
+      - "/etc/localtime:/etc/localtime:ro"
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+    networks:
+      - proxy
+```
+
+You also need a webserver for static content e.g. your error pages: 
+```yml
+  static:
+    image: nginx
+    restart: always
+    labels:
+      # BASIC CONFIGURATION
+      - "traefik.enable=true"
+      - "traefik.http.services.srv_static.loadbalancer.server.port=80"
+      # ERROR PAGES
+      - "traefik.http.middlewares.error40x.errors.status=403-404"
+      - "traefik.http.middlewares.error40x.errors.service=srv_static"
+      - "traefik.http.middlewares.error40x.errors.query=/error/{status}.html"
+      - "traefik.http.middlewares.error30x.errors.status=300-308"
+      - "traefik.http.middlewares.error30x.errors.service=srv_static"
+      - "traefik.http.middlewares.error30x.errors.query=/error/30x.html"
+      # DOMAIN ROOT CONTENT
+      - "traefik.http.routers.r_static_root.rule=HostRegexp(`domain.de`, `{subdomain:[a-z0-9]+}.domain.de`)"
+      - "traefik.http.routers.r_static_root.entrypoints=websecure"
+      - "traefik.http.routers.r_static_root.tls=true"
+      - "traefik.http.routers.r_static_root.tls.certresolver=myresolver"
+      - "traefik.http.middlewares.mw_static_root.addprefix.prefix=/domain_root/"
+      - "traefik.http.routers.r_static_root.priority=10"
+      - "traefik.http.routers.r_static_root.middlewares=mw_static_root@docker,error40x@docker,error30x@docker"
+    volumes:
+      - "/srv/main/static/webroot:/usr/share/nginx/html/"
+    networks:
+      - proxy
+```
+
+If you want to use a Wildcard certificate, you need to setup dnschallenge (replace tlschallenge) in the command section of your traefik.
+```yml
+      # e.g. for cloudflare
+      - "--certificatesresolvers.myresolver.acme.dnschallenge=true"
+      - "--certificatesresolvers.myresolver.acme.dnschallenge.provider=cloudflare"
+      - "--certificatesresolvers.myresolver.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53"
+```
+You also need to provide the required credentials to access the api (checkout [this](https://doc.traefik.io/traefik/https/acme/#providers) link).
