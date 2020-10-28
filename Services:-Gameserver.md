@@ -1,5 +1,5 @@
 # Minecraft Server
-```
+```yml
   minecraft:
     image: itzg/minecraft-server
     restart: always
