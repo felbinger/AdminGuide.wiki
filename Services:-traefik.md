@@ -29,7 +29,7 @@ Add the following configuration to your `docker-compose.yml` in the main stack:
     ports:
       - "80:80"
       - "443:443"
-    env_file: traefik.env    # TODO replace with docker secrets
+    env_file: traefik.env
     volumes:
       - "/srv/main/traefik/logs:/logs"
       - "/srv/main/traefik/letsencrypt:/letsencrypt"
