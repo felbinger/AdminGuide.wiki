@@ -69,11 +69,17 @@ You also need a webserver for static content e.g. your error pages:
       - proxy
 ```
 
-If you want to use a Wildcard certificate, you need to setup dnschallenge (replace tlschallenge) in the command section of your traefik.
-```yml
-      # e.g. for cloudflare
-      - "--certificatesresolvers.myresolver.acme.dnschallenge=true"
-      - "--certificatesresolvers.myresolver.acme.dnschallenge.provider=cloudflare"
-      - "--certificatesresolvers.myresolver.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53"
-```
-You also need to provide the required credentials to access the api (checkout [this](https://doc.traefik.io/traefik/https/acme/#providers) link).
+If you want to use a Wildcard certificate, you need to do the following things:
+1. Modify the command and environment section of your traefik, to setup dnschallenge:
+   ```yml
+         # e.g. for cloudflare
+         - "--certificatesresolvers.myresolver.acme.dnschallenge=true"
+         - "--certificatesresolvers.myresolver.acme.dnschallenge.provider=cloudflare"
+         - "--certificatesresolvers.myresolver.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53"
+   ```
+   Pass the required credentials for you dns providers api, using docker secrets or environment variables. (Checkout [this](https://doc.traefik.io/traefik/https/acme/#providers) link).
+2. Configure the wildcard certificate for your services (e.g. the traefik dashboard in the labels section of the traefik service):
+   ```yml
+         - "traefik.http.routers.r_traefik.tls.domains[0].main=domain.de"
+         - "traefik.http.routers.r_traefik.tls.domains[0].sans=*.domain.de"
+   ```
