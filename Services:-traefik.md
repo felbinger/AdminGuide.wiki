@@ -70,15 +70,15 @@ You also need a webserver for static content e.g. your error pages:
 ```
 
 ### Wildcard Certificates
-1. Modify the command and environment section of your traefik, to setup dnschallenge:
+1. Modify the command section of your traefik, to setup dnschallenge (remove ...tlschallenge=true):
    ```yml
          # e.g. for cloudflare
          - "--certificatesresolvers.myresolver.acme.dnschallenge=true"
          - "--certificatesresolvers.myresolver.acme.dnschallenge.provider=cloudflare"
          - "--certificatesresolvers.myresolver.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53"
    ```
-   Pass the required credentials for you dns providers api, using docker secrets or environment variables. (Checkout [this](https://doc.traefik.io/traefik/https/acme/#providers) link).
-2. Configure the wildcard certificate for your services (e.g. the traefik dashboard in the labels section of the traefik service):
+2. Modify the environment section ([you can also use docker secrets](https://doc.traefik.io/traefik/user-guides/docker-compose/acme-dns/#use-secrets)) of your traefik, to provide the required credentials for you dns api (checkout [the list of providers](https://doc.traefik.io/traefik/https/acme/#providers)).
+3. Configure the wildcard certificate for your services (e.g. the traefik dashboard in the labels section of the traefik service):
    ```yml
          - "traefik.http.routers.r_traefik.tls.domains[0].main=domain.de"
          - "traefik.http.routers.r_traefik.tls.domains[0].sans=*.domain.de"
