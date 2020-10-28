@@ -179,12 +179,15 @@ $ sudo wget https://github.com/bcicen/ctop/releases/download/v0.7.3/ctop-0.7.3-l
 $ sudo chmod +x /usr/local/bin/ctop
 ```
 ## Backup
+
+**I'm currently working on a new backup tool written in golang**, this could be an alternative if you don't want to install the latest version of python on your server.
+
 I wrote [my own backup script in python](https://github.com/felbinger/pybackup).
 
 **Security Reminder**: Due to the fact that the backup.py will be executed by root cronjob, the file should be only editable by root. Otherwise a lower privileged user, might add `/etc/shadow` or something else to gain higher privileges ([Privilege Escalation](https://en.wikipedia.org/wiki/Privilege_escalation)).
 
 ```bash
-# install python3.8 from debian/testing
+# install python3.8 from debian/testing - WARNING: this might break your system (use with caution!)
 $ echo -e '\n# python3.8\ndeb [arch=amd64] http://deb.debian.org/debian/ testing main' | sudo tee -a /etc/apt/sources.list
 $ echo 'APT::Default-Release "stable";' | sudo tee /etc/apt/apt.conf.d/99defaultrelease
 $ sudo apt update
