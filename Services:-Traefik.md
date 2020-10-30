@@ -15,6 +15,7 @@ Add the following configuration to your `docker-compose.yml` in the main stack:
       - "--certificatesresolvers.myresolver.acme.tlschallenge=true"
       - "--certificatesresolvers.myresolver.acme.email=admin@domain.de"
       - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
+      #- "--certificatesresolvers.myresolver.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory"
       - "--providers.file.filename=/configs/dynamic.yml"
       - "--log.format=json"
       - "--log.level=DEBUG"
@@ -30,7 +31,7 @@ Add the following configuration to your `docker-compose.yml` in the main stack:
     ports:
       - "80:80"
       - "443:443"
-    env_file: traefik.env
+    env_file: .traefik.env
     volumes:
       - "/srv/main/traefik/logs:/logs"
       - "/srv/main/traefik/letsencrypt:/letsencrypt"
