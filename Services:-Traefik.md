@@ -15,6 +15,7 @@ Add the following configuration to your `docker-compose.yml` in the main stack:
       - "--certificatesresolvers.myresolver.acme.tlschallenge=true"
       - "--certificatesresolvers.myresolver.acme.email=admin@domain.de"
       - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
+      - "--providers.file.filename=/configs/dynamic.yml"
       - "--log.format=json"
       - "--log.level=DEBUG"
       - "--log.filePath=/logs/traefik.log"
@@ -33,10 +34,35 @@ Add the following configuration to your `docker-compose.yml` in the main stack:
     volumes:
       - "/srv/main/traefik/logs:/logs"
       - "/srv/main/traefik/letsencrypt:/letsencrypt"
+      - "/srv/main/traefik/dynamic.yml:/configs/dynamic.yml"
       - "/etc/localtime:/etc/localtime:ro"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
     networks:
       - proxy
+```
+
+Create the file `/srv/main/traefik/dynamic.yml`:
+```
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12
+      sniStrict: true
+      cipherSuites:
+        # TLS 1.3
+        - TLS_AES_256_GCM_SHA384
+        - TLS_CHACHA20_POLY1305_SHA256
+        - TLS_AES_128_GCM_SHA256
+        # TLS 1.2
+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305
+        # not improving ssllabs score (you just get A not A+)
+        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+        - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+        - TLS_FALLBACK_SCSV
 ```
 
 You also need a webserver for static content e.g. your error pages: 
