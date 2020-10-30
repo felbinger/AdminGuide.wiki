@@ -96,7 +96,7 @@ You also need a webserver for static content e.g. your error pages:
 ```
 
 ### Wildcard Certificates
-1. Modify the command section of your traefik, to setup dnschallenge (remove ...tlschallenge=true):
+1. Modify the command section of your traefik, to setup dnschallenge (remove `....tlschallenge=true`):
    ```yml
          # e.g. for cloudflare
          - "--certificatesresolvers.myresolver.acme.dnschallenge=true"
