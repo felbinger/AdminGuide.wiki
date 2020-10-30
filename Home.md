@@ -186,9 +186,9 @@ I wrote [my own backup script in python](https://github.com/felbinger/pybackup).
 
 **Security Reminder**: Due to the fact that the backup.py will be executed by root cronjob, the file should be only editable by root. Otherwise a lower privileged user, might add `/etc/shadow` or something else to gain higher privileges ([Privilege Escalation](https://en.wikipedia.org/wiki/Privilege_escalation)).
 
-
 <details>
   <summary>Show deprecated way to install python3.8 using the testing repository (this might break your system!)</summary>
+
 ```bash
 # install python3.8 from debian/testing - WARNING: this might break your system (use with caution!)
 $ echo -e '\n# python3.8\ndeb [arch=amd64] http://deb.debian.org/debian/ testing main' | sudo tee -a /etc/apt/sources.list
@@ -196,7 +196,8 @@ $ echo 'APT::Default-Release "stable";' | sudo tee /etc/apt/apt.conf.d/99default
 $ sudo apt update
 $ sudo apt install -y -t testing python3.8 python3-pip
 ```
-</spoiler>
+
+</details>
 
 ```bash
 apt-sudo get install build-essential checkinstall
