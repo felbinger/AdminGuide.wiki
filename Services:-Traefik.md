@@ -41,7 +41,7 @@ Add the following configuration to your `docker-compose.yml` in the main stack:
       - proxy
 ```
 
-Create the file `/srv/main/traefik/dynamic.yml`:
+Create the file `/srv/main/traefik/dynamic.yml` to require TLS version 1.2 or higher (currently only TLS 1.3):
 ```
 tls:
   options:
