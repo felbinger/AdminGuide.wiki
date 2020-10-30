@@ -200,20 +200,19 @@ $ sudo apt install -y -t testing python3.8 python3-pip
 </details>
 
 ```bash
-sudo apt-get install build-essential checkinstall
-sudo apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
-  libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev
+$ sudo apt-get install build-essential checkinstall libreadline-gplv2-dev libncursesw5-dev \
+  libssl-dev libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev
   
-wget https://www.python.org/ftp/python/3.8.6/Python-3.8.6.tgz
-tar xzf Python-3.8.6.tgz
+$ wget https://www.python.org/ftp/python/3.8.6/Python-3.8.6.tgz
+$ tar xzf Python-3.8.6.tgz
 
-cd Python-3.8.6
-./configure --enable-optimizations --prefix=/opt/python/3.8
-make -j$(nproc)
-sudo make altinstall
+$ cd Python-3.8.6
+$ ./configure --enable-optimizations --prefix=/opt/python/3.8
+$ make -j$(nproc)
+$ sudo make altinstall
  
-echo "export PATH=/opt/python/3.8/bin:$PATH" >> /etc/profile.d/python3.8.sh
-bash /etc/profile.d/python3.8.sh
+$ echo "export PATH=/opt/python/3.8/bin:$PATH" >> /etc/profile.d/python3.8.sh
+$ bash /etc/profile.d/python3.8.sh
 ```
 
 ```bash
