@@ -186,13 +186,33 @@ I wrote [my own backup script in python](https://github.com/felbinger/pybackup).
 
 **Security Reminder**: Due to the fact that the backup.py will be executed by root cronjob, the file should be only editable by root. Otherwise a lower privileged user, might add `/etc/shadow` or something else to gain higher privileges ([Privilege Escalation](https://en.wikipedia.org/wiki/Privilege_escalation)).
 
+~~
 ```bash
 # install python3.8 from debian/testing - WARNING: this might break your system (use with caution!)
 $ echo -e '\n# python3.8\ndeb [arch=amd64] http://deb.debian.org/debian/ testing main' | sudo tee -a /etc/apt/sources.list
 $ echo 'APT::Default-Release "stable";' | sudo tee /etc/apt/apt.conf.d/99defaultrelease
 $ sudo apt update
 $ sudo apt install -y -t testing python3.8 python3-pip
+```
+~~
 
+```bash
+apt-sudo get install build-essential checkinstall
+sudo apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
+  libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev
+  
+wget https://www.python.org/ftp/python/3.8.6/Python-3.8.6.tgz
+tar xzf Python-3.8.6.tgz
+
+cd Python-3.8.6
+./configure --enable-optimizations --prefix=/opt/python/3.8
+make -j$(nproc)
+sudo make altinstall
+ 
+export PATH=/opt/python/3.8/bin:$PATH
+```
+
+```bash
 # install git and clone repository
 $ sudo apt install -y git
 $ sudo git clone https://github.com/felbinger/pybackup /root/pybackup/
