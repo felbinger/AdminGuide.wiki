@@ -113,3 +113,16 @@ You also need a webserver for static content e.g. your error pages:
 
 ### Authentication Middlewares
 Traefik offers a lot of authentication middlewares (e.g. [BasicAuth](https://doc.traefik.io/traefik/middlewares/basicauth/), [ForwardAuth](https://doc.traefik.io/traefik/middlewares/forwardauth/) (if you can provide a authentication service))
+
+### Redirect Middleware
+You can also redirect a domain directly to another resource (e.g. your external webinterface of your mailserver):
+```yml
+      - "traefik.http.routers.r_redirect.rule=Host(`domain.de`)"
+      - "traefik.http.routers.r_redirect.entrypoints=websecure"
+      - "traefik.http.routers.r_redirect.tls=true"
+      - "traefik.http.routers.r_redirect.tls.certresolver=myresolver"
+      - "traefik.http.middlewares.mw_redirect.redirectregex.regex=https://domain.de"
+      - "traefik.http.middlewares.mw_redirect.redirectregex.replacement=https://redirecteddomain.de"
+      - "traefik.http.middlewares.mw_redirect.redirectregex.permanent=true"
+      - "traefik.http.routers.r_redirect.middlewares=mw_redirect@docker,error40x@docker,error30x@docker"
+```
