@@ -105,6 +105,8 @@ You also need a webserver for static content e.g. your error pages:
       - proxy
 ```
 
+You should also add your domain to the [HSTS Preload List](https://hstspreload.org/), all subdomains need to be reachable using a secure connection, so you need a wildcard certificate for this.
+
 ### Wildcard Certificates
 1. Modify the command section of your traefik, to setup dnschallenge (remove `....tlschallenge=true`):
    ```yml
