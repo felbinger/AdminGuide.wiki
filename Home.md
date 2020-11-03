@@ -178,6 +178,14 @@ Simple commandline monitoring tool for docker containers:
 $ sudo wget https://github.com/bcicen/ctop/releases/download/v0.7.3/ctop-0.7.3-linux-amd64 -O /usr/local/bin/ctop
 $ sudo chmod +x /usr/local/bin/ctop
 ```
+
+### Docker Network Viewer
+A simple tool to show docker networks:
+```
+$ sudo wget https://github.com/felbinger/DNV/releases/download/v0.1/dnv -O /home/admin/tools/dnv
+$ sudo chmod +x /home/admin/tools/dnv
+```
+
 ## Backup
 
 **I'm currently working on a new backup tool written in golang**, this could be an alternative if you don't want to install the latest version of python on your server.
